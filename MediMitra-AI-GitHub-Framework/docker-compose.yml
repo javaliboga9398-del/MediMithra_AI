@@ -1,0 +1,23 @@
+# Optional local development dependency only.
+# This starts PostgreSQL; application services are not wired in this scaffold.
+services:
+  postgres:
+    image: postgres:16
+    container_name: medimitra-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: medimitra
+      POSTGRES_USER: medimitra
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_only_change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - medimitra_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medimitra -d medimitra"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  medimitra_pgdata:
