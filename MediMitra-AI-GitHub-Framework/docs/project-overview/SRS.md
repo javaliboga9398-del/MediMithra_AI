@@ -906,7 +906,7 @@ This document is a draft baseline. The team must review the open decisions and a
 
 | Role | Owner | Approval |
 |---|---|---|
-| Project lead | To be assigned | Pending |
+| Project lead | Donny | Pending |
 | Frontend | Javali | Pending |
 | Backend + database | Naresh | Pending |
 | AI | Donny | Pending |
