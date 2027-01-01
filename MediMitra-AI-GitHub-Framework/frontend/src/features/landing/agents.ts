@@ -1,0 +1,51 @@
+import { Network, Files, Pill, ShieldCheck, Languages, CalendarCheck } from 'lucide-react'
+export const agents = [
+  {
+    name: 'Orchestrator',
+    icon: Network,
+    purpose: 'Coordinates five specialists around Ravi’s request.',
+    input: 'His question, permissions and chosen documents.',
+    task: 'Routes each task and brings the approved responses together.',
+    limit: 'Waits for consent and any required professional review.',
+  },
+  {
+    name: 'Report Analysis',
+    icon: Files,
+    purpose: 'Makes the blood count easier to follow.',
+    input: 'R-01, its printed ranges and source rows.',
+    task: 'Pairs each measurement with its unit, meaning and original row.',
+    limit: 'A single result cannot establish a diagnosis.',
+  },
+  {
+    name: 'Prescription',
+    icon: Pill,
+    purpose: 'Organizes instructions across two slips.',
+    input: 'The labels and timings on prescriptions 01 and 02.',
+    task: 'Keeps the original wording and flags both entries for Example E.',
+    limit: 'Leaves missing times and possible overlaps unresolved.',
+  },
+  {
+    name: 'Safety & Validation',
+    icon: ShieldCheck,
+    purpose: 'Catches instructions that need a professional decision.',
+    input: 'The repeated label and missing time for Example E.',
+    task: 'Flags both entries and keeps them out of the reminder list.',
+    limit: 'A clinician must clarify the timing and possible overlap.',
+  },
+  {
+    name: 'Regional Language',
+    icon: Languages,
+    purpose: 'Explains the finding in the selected demo language.',
+    input: 'The source text and Ravi’s language choice.',
+    task: 'Keeps names, measurements and units unchanged while explaining terms.',
+    limit: 'The example translations still need qualified review.',
+  },
+  {
+    name: 'Medication Schedule',
+    icon: CalendarCheck,
+    purpose: 'Turns verified instructions into a daily routine.',
+    input: 'Approved times and the slip each came from.',
+    task: 'Groups four times and prepares the afternoon notice for Ravi.',
+    limit: 'Excludes Example E. Acknowledgment only confirms receipt.',
+  },
+]

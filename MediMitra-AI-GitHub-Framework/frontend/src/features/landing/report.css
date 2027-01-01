@@ -1,0 +1,588 @@
+.journey {
+  background: var(--blue);
+  overflow: clip;
+}
+.paper-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  column-gap: 6%;
+  padding-block: 6rem;
+}
+.prose-block {
+  align-self: center;
+  padding-block: 4rem;
+}
+.paper-rail {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: end;
+}
+.arrangement {
+  position: relative;
+  width: 100%;
+}
+.paper {
+  background: var(--card);
+  color: var(--ink);
+  padding: clamp(18px, 2.15vw, 34px);
+  box-shadow: var(--shadow);
+  border-radius: 4px 32px 4px 4px;
+  position: relative;
+}
+.paper:before {
+  pointer-events: none;
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  border: 15px solid var(--sage);
+  border-top-color: transparent;
+  border-right-color: transparent;
+  border-bottom-left-radius: 5px;
+}
+.paper .icon-line {
+  font: 500 1.7rem var(--book);
+}
+.measurement {
+  display: inline-block;
+  max-width: 100%;
+}
+.paper > .between:first-child {
+  padding-right: 12px;
+}
+.paper-meta {
+  padding: 12px 0 18px;
+  border-bottom: 2px solid var(--forest);
+  font-size: 0.93rem;
+}
+
+.row-labels,
+.field button {
+  display: grid;
+  grid-template-columns: 1.2fr 0.95fr 1.1fr;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.row-labels {
+  color: var(--muted);
+  margin-top: 16px;
+}
+.field button {
+  border-bottom: 1px solid var(--line);
+  padding-block: 16px;
+  font-size: 1rem;
+}
+.field button:hover mark {
+  text-decoration: underline;
+}
+.field button small:last-child,
+.row-labels small:last-child {
+  text-align: right;
+}
+.field button span small {
+  color: var(--muted);
+}
+.organized .field button {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 7px;
+  transition: background var(--fast);
+}
+.organized .field button[aria-pressed='true'] {
+  background: var(--blue);
+  border-color: var(--info);
+}
+.paper .text-link {
+  font-size: 1rem;
+  margin-top: 12px;
+  text-align: left;
+}
+.comparison {
+  font-size: 1rem;
+  color: var(--success);
+  margin: 16px 0 8px;
+}
+.scale {
+  height: 9px;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--mist) 25%, var(--sage) 25% 75%, var(--mist) 75%);
+  margin-bottom: 10px;
+  position: relative;
+}
+.scale span {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px var(--ink);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: left var(--reveal);
+}
+.outside {
+  color: var(--warning);
+}
+.story-site .paper .finding-summary {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  animation: appear var(--reveal);
+}
+.story-site dialog.finding-dialog {
+  width: min(94%, 640px);
+  max-height: 90svh;
+  padding: 0 clamp(18px, 4vw, 32px) 24px;
+  background: var(--card);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.finding-dialog .between {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 1;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.finding-dialog .citation {
+  padding: 12px 16px;
+  background: var(--blue);
+  border-radius: 12px;
+}
+.story-site .finding-dialog p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 4px 0 16px;
+}
+.language-control {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  width: min(100%, 23rem);
+}
+.language-control label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+.language-control select {
+  min-width: 0;
+  width: 100%;
+  background: var(--card);
+  padding: 10px 14px;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--green);
+  color: var(--ink);
+  cursor: pointer;
+  font:
+    500 1rem/1.65 'DM Sans Variable',
+    'Noto Sans Telugu',
+    'Nirmala UI',
+    'Noto Sans Devanagari',
+    'Noto Sans Tamil',
+    'Noto Sans Kannada',
+    'Noto Sans Malayalam',
+    'Noto Sans Bengali',
+    sans-serif;
+}
+.language-control select:is(:hover, :focus-visible) {
+  border-color: var(--teal);
+}
+.story-site .language-control small {
+  color: var(--body);
+  line-height: 1.4;
+}
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    .language-control select,
+    .language-control select::picker(select) {
+      appearance: base-select;
+    }
+    .language-control select::picker-icon,
+    .language-control option::checkmark {
+      color: var(--teal);
+    }
+    .language-control select::picker(select) {
+      background: var(--card);
+      margin-block: 4px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 14px;
+      max-height: min(390px, 46svh);
+    }
+    .language-control option {
+      padding: 8px 14px;
+      min-height: 44px;
+    }
+    .language-control option:is(:hover, :focus-visible, :checked) {
+      background: var(--mint);
+      color: var(--forest);
+    }
+  }
+}
+.paper mark {
+  color: inherit;
+  background: transparent;
+}
+.paper[data-frame='1'] .field strong,
+.paper[data-frame='1'] .field small {
+  background: var(--mist);
+}
+.paper[data-frame='1']::after {
+  content: '';
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  height: 2px;
+  background: var(--teal);
+  box-shadow: 0 -9px 14px var(--sage);
+  animation: scan 0.65s ease-out both;
+}
+@keyframes scan {
+  from {
+    top: 20%;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    top: 92%;
+    opacity: 0;
+  }
+}
+.markers {
+  display: flex;
+  margin-top: 20px;
+}
+.markers button {
+  width: 42px;
+  padding-right: 5px;
+}
+.markers button:before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: #69847b;
+  border-radius: 4px;
+}
+.markers [aria-pressed='true']:before {
+  background: #0b504b;
+  height: 10px;
+}
+.prose-block blockquote {
+  font: italic 1.5rem/1.4 var(--book);
+  border-left: 2px solid var(--green);
+  margin-top: 2rem;
+  padding-left: 1rem;
+}
+@media (min-width: 960px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .paper-grid {
+    padding-block: 0;
+  }
+  .paper-rail {
+    display: block;
+  }
+  .arrangement {
+    position: sticky;
+    top: max(90px, calc(50vh - 228px));
+  }
+  .paper-grid .prose-block {
+    min-height: 95svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+  }
+  .paper-grid .held {
+    top: 76px;
+    min-height: calc(100svh - 76px);
+  }
+  #report {
+    min-height: 340svh;
+  }
+  .paper {
+    min-height: 410px;
+  }
+  @media (max-height: 800px), (max-width: 1150px) {
+    .paper {
+      padding: 26px;
+    }
+    .field {
+      padding-block: 5px;
+    }
+    .arrangement {
+      top: max(100px, calc(50vh - 235px));
+    }
+  }
+  .paper-grid .held {
+    padding-block: 16px;
+  }
+  .paper-grid .held h2 {
+    font-size: clamp(2.6rem, 4vw, 4.2rem);
+  }
+  .paper-grid .held p {
+    font-size: 1.1rem;
+    margin-block: 16px;
+  }
+  @media (max-width: 1150px), (max-height: 799px) {
+    .paper-grid .paper {
+      padding: 18px;
+    }
+    .organized .field button {
+      padding: 5px 8px;
+    }
+    .paper .field button {
+      font-size: 0.95rem;
+    }
+    .paper-grid .paper-meta {
+      padding: 8px 0;
+    }
+    .paper-grid .held h2 {
+      margin-top: 12px;
+    }
+  }
+}
+@media (max-width: 959px), (max-height: 719px), (prefers-reduced-motion: reduce) {
+  .paper-grid {
+    display: block;
+    max-width: 720px;
+    padding-block: 3rem;
+  }
+  .prose-block {
+    padding-block: 2rem;
+  }
+  .paper-rail {
+    margin: 2rem auto;
+  }
+  .paper .icon-line {
+    font-size: 1.2rem;
+  }
+  .paper .between {
+    flex-wrap: wrap;
+  }
+  .paper:before {
+    border-width: 10px;
+  }
+  .track .prose-block {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 620px), (min-width: 960px) and (max-width: 1150px) {
+  .field button {
+    grid-template-columns: 1fr auto;
+    gap: 1px;
+    padding-block: 10px;
+  }
+  .field button small:last-child {
+    grid-column: span 2;
+    text-align: left;
+    color: var(--body);
+  }
+  .row-labels {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .field button span small {
+    display: block;
+  }
+  .paper-grid .paper .icon-line {
+    font-size: 1.22rem;
+  }
+  .field button {
+    font-size: 0.95rem;
+  }
+  .paper-grid .paper {
+    padding: 16px;
+  }
+  .paper-grid .organized .field button {
+    padding: 6px;
+  }
+  .story-site .finding-dialog h2 {
+    font-size: 1.9rem;
+  }
+  .markers {
+    width: 100%;
+  }
+  .paper-rail {
+    margin-block: 4.75rem;
+  }
+  .paper .between {
+    gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  .field button {
+    grid-template-columns: 1fr;
+  }
+  .field button small:last-child {
+    grid-column: 1;
+  }
+  .field button span small {
+    display: inline;
+  }
+  .paper .text-link {
+    font-size: 0.94rem;
+  }
+}
+
+.story-site .finding-dialog h2 {
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+}
+
+@media (max-width: 959px), (max-height: 719px), (prefers-reduced-motion: reduce) {
+  .paper-rail {
+    margin: 2rem auto;
+  }
+}
+
+#report,
+.paper-rail,
+.finding-dialog {
+  overflow-wrap: anywhere;
+  --indic:
+    'DM Sans Variable', 'Noto Sans Telugu', 'Nirmala UI', 'Noto Sans Devanagari', 'Noto Sans Tamil',
+    'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', sans-serif;
+}
+.story-site :is(#report, .paper-rail, .finding-dialog):not(:lang(en)) {
+  font-family: var(--indic);
+  line-height: 1.65;
+}
+.story-site
+  :is(#report, .paper-rail, .finding-dialog):not(:lang(en))
+  :is(h2, em, .icon-line, .eyeline) {
+  font-family: var(--indic);
+  letter-spacing: normal;
+  font-style: normal;
+  line-height: 1.4;
+}
+.story-site #report:not(:lang(en)) .held h2 {
+  font-size: clamp(1.55rem, 2.45vw, 2.5rem);
+  font-weight: 600;
+}
+.story-site .finding-dialog:not(:lang(en)) h2 {
+  font-size: clamp(1.28rem, 2vw, 1.9rem);
+}
+.story-site .paper-rail:not(:lang(en)) .paper .icon-line {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.story-site .finding-dialog .explanation p {
+  line-height: 1.78;
+}
+#report .choices {
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+#report .choices button {
+  white-space: normal;
+  min-width: 0;
+  padding-inline: 12px;
+}
+#report .held > *,
+.language-control,
+.language-control label,
+.field button > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.paper-rail .paper .between {
+  flex-wrap: wrap;
+}
+.paper .text-link svg {
+  flex-shrink: 0;
+}
+.field button strong {
+  font-variant-numeric: tabular-nums;
+}
+.compact-range {
+  display: none;
+}
+@media (max-width: 620px), (min-width: 960px) and (max-width: 1150px) {
+  .compact-range {
+    display: inline;
+  }
+}
+@media (min-width: 960px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .paper-rail .arrangement {
+    top: max(90px, calc(50svh - 248px));
+  }
+  .paper-grid .paper {
+    max-height: calc(100svh - 110px);
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+  #report .held {
+    max-height: calc(100svh - 76px);
+    overflow: auto;
+    justify-content: safe center;
+  }
+  #report .held > * {
+    flex-shrink: 0;
+  }
+  .paper-rail:not(:lang(en)) .paper {
+    padding: 18px 22px;
+  }
+  .paper-rail:not(:lang(en)) .field {
+    padding-block: 0;
+  }
+  .paper-rail:not(:lang(en)) .organized .field button {
+    padding: 6px 8px;
+  }
+  @media (max-width: 1150px) {
+    .paper-rail:not(:lang(en)) .paper {
+      padding: 14px 16px;
+    }
+    .paper-rail:not(:lang(en)) .organized .field button {
+      padding-block: 3px;
+      margin-top: 5px;
+    }
+    .paper-rail:not(:lang(en)) .paper .text-link {
+      margin-top: 6px;
+    }
+    #report .choices button {
+      font-size: 0.95rem;
+      padding-inline: 8px;
+    }
+  }
+  .paper-rail:not(:lang(en)) .paper-meta {
+    padding-block: 6px;
+  }
+  .paper-rail:not(:lang(en)) .field button {
+    font-size: 0.95rem;
+  }
+  .paper-rail:not(:lang(en)) .paper .comparison {
+    margin-block: 12px 4px;
+  }
+  #report:not(:lang(en)) .markers {
+    margin-top: 8px;
+  }
+  #report:not(:lang(en)) .held p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 620px) {
+  #report .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  #report .choices button {
+    font-size: 0.93rem;
+    padding-inline: 5px;
+    height: 100%;
+  }
+}
