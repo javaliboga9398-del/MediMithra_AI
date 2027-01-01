@@ -1,3 +1,4 @@
+import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { AuthEntry } from '@/pages/auth-entry'
 import { AccountForm } from '@/features/auth/AccountForms'
 import { Onboarding } from '@/features/auth/Onboarding'
@@ -18,7 +19,9 @@ export const router = createBrowserRouter([
       { path: '/onboarding/role', element: <Onboarding step="role" /> },
       { path: '/onboarding/consent', element: <Onboarding step="consent" /> },
       { path: '/onboarding/welcome', element: <Onboarding step="welcome" /> },
-      { path: '/onboarding/dashboard-preview', element: <Onboarding step="preview" /> },
+      { path: '/onboarding/dashboard-preview', element: <Navigate to="/dashboard" replace /> },
+      { path: '/dashboard', element: <DashboardPage /> },
+      { path: '/dashboard/:section', element: <DashboardPage /> },
     ],
   },
   { path: '/', element: <LandingPage /> },

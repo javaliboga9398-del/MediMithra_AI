@@ -2,11 +2,15 @@
 
 **Completed** — Cinematic landing page, verified and approved by Javali on 1 January 2027.
 
-**Current milestone** — Module 2 Authentication & Onboarding. Javali approved the mock implementation for a Git checkpoint on `feature/authentication-onboarding` at base `b3c479d`.
+**Current milestone** — Module 3 Patient Dashboard implemented for Javali’s review on `feature/patient-dashboard` at base `ebdbefb`.
+
+[Module 3 report and screenshots](reports/MODULE_03_PATIENT_DASHBOARD_REPORT.md) cover the eight-language dashboard, typed mock data, accessible navigation, reminder states and future feature previews. Lint, types, formatting, 41 unit tests, build and 96 browser tests passed. The implementation remains uncommitted. Qualified language/medical review and backend integration remain pending.
+
+**Module 2 history** — Authentication & Onboarding was approved and merged at `ebdbefb` after checkpoint `47b41ce`.
 
 [Multilingual enhancement report](reports/MODULE_02_MULTILINGUAL_ENHANCEMENT_REPORT.md) records the shared eight-language preference and 78 account strings per locale. Verification passed for lint, types, formatting, 30 unit tests, build and 74 full browser runs. A focused 20-run suite also passed with expanded layout checks at all five widths. The report includes 32 screenshots. The main JavaScript bundle triggers Vite’s size warning. Translation and consent review remains pending.
 
-[Module 2 report and screenshots](reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md) cover the English and Telugu journey from `/auth/login` through role selection, consent and welcome. The final destination is a dashboard preview. No real account, session, caregiver access or delivery service exists.
+[Module 2 report and screenshots](reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md) cover the English and Telugu journey from `/auth/login` through role selection, consent and welcome. That implementation ended at a dashboard preview, which Module 3 now replaces. No real account, session, caregiver access or delivery service exists.
 
 See the [checkpoint ledger](COMMIT_LEDGER.md) and [final execution report](reports/FINAL_LANDING_PAGE_REFINEMENT_REPORT.md).
 Landing page implementation by Codex. The [M01 handover](AGENT_HANDOVER.md) records the earlier agent transition.
@@ -87,4 +91,4 @@ Closure rerun executed on 2026-12-28 (Node `v24.19.0`, npm `11.17.0`):
 
 ## Next milestone
 
-The approved Module 2 work is prepared for the [Git checkpoint](reports/MODULE_02_GIT_CHECKPOINT.md). Module 3 owns the patient dashboard and has not started. The public story remains at `/`, `/auth` redirects to `/auth/login` and the M01 foundation remains at `/foundation`.
+The [Module 2 checkpoint](reports/MODULE_02_GIT_CHECKPOINT.md) was merged at `ebdbefb`. Javali reviews Module 3 next. Full document, medication-management and AI assistant modules remain future work. The public story remains at `/`, `/auth` redirects to `/auth/login` and the M01 foundation remains at `/foundation`.

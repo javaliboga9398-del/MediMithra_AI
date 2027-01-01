@@ -7,6 +7,7 @@ import { LanguageSelector } from '@/i18n/LanguageSelector'
 import { accountCopy } from '@/features/auth/copy'
 import type { Journey } from '@/types/account'
 import '@/features/auth/account.css'
+import { DashboardLayout } from '@/features/dashboard/DashboardLayout'
 
 export function AuthEntry() {
   const [flow, update] = useState<Journey>({})
@@ -14,7 +15,7 @@ export function AuthEntry() {
   const t = accountCopy[language]
   const { pathname } = useLocation()
   // Returning to an account form ends the previous demo, even via browser history.
-  const inSetup = pathname.startsWith('/onboarding/')
+  const inSetup = pathname.startsWith('/onboarding/') || pathname.startsWith('/dashboard')
   const [wasInSetup, setWasInSetup] = useState(inSetup)
   if (wasInSetup !== inSetup) {
     setWasInSetup(inSetup)
@@ -25,6 +26,14 @@ export function AuthEntry() {
     window.scrollTo({ top: 0, behavior: 'instant' })
     body.current?.querySelector('h1')?.focus({ preventScroll: true })
   }, [pathname])
+  if (pathname.startsWith('/dashboard'))
+    return (
+      <div ref={body}>
+        <DashboardLayout>
+          <Outlet context={{ flow, update, t }} />
+        </DashboardLayout>
+      </div>
+    )
   return (
     <main className="story-site account" lang={language}>
       <aside className="ac-art">

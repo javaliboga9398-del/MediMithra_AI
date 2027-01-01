@@ -61,3 +61,9 @@ See the [Module 2 report](reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md)
 ## Module 2 multilingual enhancement
 
 The local `src/i18n/LanguageSelector.tsx` uses the existing native select and language catalog for the account layout and report viewer. The preference store persists only the language code. Account resources live in `src/features/auth/locales/`. No external i18n code, dependency or font was added. The existing Noto Sans Telugu and system Indic fallbacks remain in use. See [coverage, browser and translation review evidence](reports/MODULE_02_MULTILINGUAL_ENHANCEMENT_REPORT.md).
+
+## Module 3 patient dashboard
+
+The local `src/features/dashboard/` components reuse Brand, Card, Button, Lucide, the shared native LanguageSelector, semantic story tokens and existing licensed local fonts. DashboardLayout owns the sidebar, header and native modal navigation. DashboardHome and DashboardSections render typed synthetic summaries and states. DashboardPage sequences the mock journey and labels future destinations as previews. The existing fictional medication instruction fixtures are reused. No external component source, new dependency, font or media download was added.
+
+See [Module 3 test and screenshot evidence](reports/MODULE_03_PATIENT_DASHBOARD_REPORT.md). The initial visual review identified inherited story typography, and the initial axe run identified decorative-label, landmark and alert-heading issues. Scoped dashboard styles and semantic corrections resolved them. Native-speaker, medical, privacy, physical-device and assistive-technology review remains pending.

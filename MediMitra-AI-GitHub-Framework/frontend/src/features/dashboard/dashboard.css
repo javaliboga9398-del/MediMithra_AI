@@ -1,0 +1,889 @@
+.story-site.db {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  min-height: 100svh;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--ivory);
+  overflow-wrap: anywhere;
+}
+.story-site.db:not([lang='en']) {
+  font-family:
+    'DM Sans Variable', 'Noto Sans Telugu', 'Nirmala UI', 'Noto Sans Devanagari', 'Noto Sans Tamil',
+    'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Bengali', sans-serif;
+  line-height: 1.8;
+}
+.story-site.db svg {
+  flex: none;
+}
+.story-site.db :where(button, a) {
+  min-height: 44px;
+}
+.story-site.db button {
+  font-family: inherit;
+}
+.db-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px;
+  border-right: 1px solid var(--line);
+  background: white;
+  overflow: auto;
+}
+.story-site.db .brand {
+  font-size: 1.35rem;
+  gap: 4px;
+  width: fit-content;
+}
+.story-site.db .brand svg {
+  width: 34px;
+}
+.db-side-label {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.75rem;
+  margin: 36px 14px 10px;
+  font-weight: 650;
+}
+.story-site.db nav {
+  display: grid;
+  gap: 6px;
+}
+.story-site.db nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  color: var(--body);
+  padding: 12px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.story-site.db nav a.active {
+  background: #eaf5ef;
+  color: var(--forest);
+  font-weight: 700;
+}
+.story-site.db nav a:hover {
+  background: var(--mint);
+}
+.db-nav-arrow {
+  margin-left: auto;
+  opacity: 0.65;
+}
+.db-side-bottom {
+  margin-top: auto;
+  padding: 30px 12px 0;
+  color: var(--teal);
+}
+.story-site.db .db-side-bottom p {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.db-side-bottom a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 650;
+}
+.db-shell {
+  min-width: 0;
+}
+.db-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 84px;
+  padding: 14px 32px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.db-location {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--body);
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.db-language {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.db-language svg {
+  position: absolute;
+  left: 13px;
+  color: var(--teal);
+  pointer-events: none;
+}
+.db-language select {
+  border: 1px solid #93aaa2;
+  border-radius: 24px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 7px 26px 7px 39px;
+  cursor: pointer;
+  background: white;
+}
+.db-avatar {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--mint);
+  color: var(--teal);
+}
+.db-menu {
+  display: none;
+}
+.story-site.db main {
+  max-width: 1640px;
+  margin: auto;
+  padding: 30px clamp(18px, 2.4vw, 44px) 20px;
+}
+.story-site.db :where(h1, h2, h3, p) {
+  margin: 0;
+  max-width: none;
+}
+.story-site.db h1 {
+  font: 500 clamp(2.4rem, 3.2vw, 3.4rem)/1.12 var(--book);
+  letter-spacing: -0.04em;
+  outline: none;
+  box-shadow: none;
+}
+.story-site.db:not([lang='en']) h1 {
+  font-weight: 650;
+  font-family: inherit;
+  font-size: clamp(1.6rem, 2.35vw, 2.35rem);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.story-site.db h2 {
+  font-size: 1.08rem;
+  line-height: 1.5;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.story-site.db p {
+  font: inherit;
+  color: var(--body);
+}
+.db-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.db-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--teal);
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.db-heading p {
+  margin-top: 8px;
+}
+.db-day {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.db-day svg {
+  background: #e5f2ec;
+  box-sizing: content-box;
+  padding: 12px;
+  border-radius: 14px;
+  color: var(--teal);
+}
+.db-day strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.db-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 22px;
+  font-size: 0.88rem;
+  color: var(--body);
+}
+.db-notice svg {
+  margin-top: 2px;
+  color: var(--teal);
+}
+.db-scenarios {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.db-scenarios summary {
+  width: fit-content;
+  cursor: pointer;
+  min-height: 30px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.db-scenarios label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.db-scenarios select {
+  border: 1px solid #93aaa2;
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 44px;
+  background: white;
+  max-width: 100%;
+}
+.db-announcement:empty {
+  display: none;
+}
+.db-announcement {
+  background: var(--mint);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 12px;
+  color: var(--forest);
+}
+.db-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+.story-site.db .db-stat {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 2px 3px #19395104;
+}
+.db-stat > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--teal);
+}
+.db-stat > div > svg:first-child {
+  padding: 8px;
+  background: var(--mint);
+  box-sizing: content-box;
+  border-radius: 12px;
+}
+.db-stat strong {
+  font-size: 2rem;
+  display: block;
+  margin-top: 10px;
+  font-weight: 550;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.db-stat span {
+  font-size: 0.88rem;
+  color: var(--body);
+  display: block;
+  margin-top: 6px;
+}
+.db-quick {
+  margin: 24px 0;
+}
+.db-quick > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.db-quick a {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 13px;
+  background: white;
+  color: var(--forest);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.db-quick a > svg:last-child {
+  margin-left: auto;
+}
+.db-quick a:hover {
+  background: var(--mint);
+  border-color: #93aaa2;
+}
+.db-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 275px;
+  gap: 20px;
+}
+.db-left,
+.db-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.story-site.db .db-panel {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: none;
+  min-width: 0;
+}
+.db-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.db-text-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.86rem;
+  color: var(--teal);
+  font-weight: 650;
+  width: fit-content;
+}
+.story-site.db a:hover:not(.brand) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.story-site.db .db-small {
+  font-size: 0.85rem;
+  color: var(--body);
+}
+.db-documents ul,
+.db-medications ul {
+  margin: 0;
+}
+.db-documents li,
+.db-medications li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.db-document-icon {
+  width: 40px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  border-radius: 10px;
+  color: var(--info);
+}
+.db-document-name,
+.db-dose-name {
+  flex: 1;
+  min-width: 120px;
+}
+.db-document-name strong,
+.db-dose-name strong {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+.db-document-name span,
+.db-dose-name span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.db-documents li > a {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  color: var(--teal);
+}
+.db-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--mint);
+  color: var(--forest);
+  font-size: 0.75rem;
+  font-weight: 620;
+  line-height: 1.55;
+  width: fit-content;
+}
+.db-status-needsReview,
+.db-status-needsVerification {
+  color: var(--warning);
+  background: var(--amber);
+}
+.db-status-processing,
+.db-status-upcoming {
+  color: var(--info);
+  background: var(--blue);
+}
+.db-status-uploaded,
+.db-status-deferred {
+  color: var(--body);
+  background: #eef2f2;
+}
+.db-medications ul {
+  margin-top: 14px;
+}
+.db-dose-time {
+  width: 54px;
+  flex: none;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+.db-section-label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--teal);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.story-site.db .db-next {
+  background: linear-gradient(145deg, #edf7f1, #f5faf8);
+  border-color: #cfe2d8;
+}
+.db-time {
+  font-size: 3.3rem;
+  letter-spacing: -0.05em;
+  font-weight: 450;
+  display: block;
+  margin: 15px 0 4px;
+  line-height: 1.2;
+}
+.db-next h2 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+.db-next > p {
+  margin: 12px 0;
+}
+.db-next button {
+  width: 100%;
+  border-radius: 24px;
+  margin: 5px 0;
+  font-size: 0.9rem;
+  min-height: 48px;
+  white-space: normal;
+}
+.db-next .db-small {
+  font-size: 0.82rem;
+  margin: 12px 0 0;
+}
+.story-site.db .db-review {
+  background: #fffdf8;
+  border-color: #eee2c9;
+}
+.db-review h2 {
+  font: 500 1.85rem/1.1 var(--book);
+  letter-spacing: -0.025em;
+  margin: 14px 0 18px;
+}
+.story-site.db:not([lang='en']) .db-review h2 {
+  font: inherit;
+  font-weight: 650;
+  font-size: 1.3rem;
+}
+.db-review > strong {
+  font-size: 0.94rem;
+}
+.db-review p {
+  margin: 8px 0 14px;
+  font-size: 0.9rem;
+}
+.db-review .db-text-link {
+  margin-top: 12px;
+}
+.db-activity ol {
+  margin-top: 20px;
+}
+.db-activity li {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  padding: 0 0 22px;
+}
+.db-activity li:not(:last-child)::before {
+  content: '';
+  width: 1px;
+  background: var(--line);
+  position: absolute;
+  left: 5px;
+  top: 13px;
+  bottom: 0;
+}
+.db-activity-dot {
+  width: 11px;
+  height: 11px;
+  background: var(--green);
+  border-radius: 50%;
+  margin-top: 6px;
+  flex: none;
+  border: 2px solid #e4f2ea;
+}
+.db-activity li > div {
+  flex: 1;
+}
+.db-activity li strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.db-activity li span:not(.db-activity-dot) {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.db-activity time {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.db-footer {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 32px 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.db-footer a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal);
+}
+.story-site.db .db-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  padding: 56px 24px;
+  margin-top: 20px;
+}
+.db-state > svg {
+  color: var(--teal);
+}
+.db-state p {
+  max-width: 48ch;
+}
+.db-state button,
+.db-primary {
+  min-height: 48px;
+  border-radius: 28px;
+  font-size: 1rem;
+  padding: 10px 20px;
+}
+.db-state button {
+  max-width: 100%;
+}
+.db-preview {
+  max-width: 820px;
+  margin: 15px auto 50px;
+}
+.db-preview h1 {
+  margin-bottom: 24px;
+}
+.db-preview .db-panel > svg {
+  color: var(--teal);
+  margin-bottom: 20px;
+}
+.db-preview p {
+  margin: 12px 0 22px;
+}
+.db-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--teal);
+  color: white;
+  width: fit-content;
+}
+.db-preview .db-text-link {
+  margin-top: 14px;
+}
+.db-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: 0;
+  height: 100svh;
+  max-height: none;
+  width: min(330px, 90vw);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: white;
+}
+.db-drawer::backdrop {
+  background: #17332e66;
+}
+.db-drawer-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 24px 18px;
+}
+.db-drawer-close {
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 50%;
+  margin-bottom: 6px;
+}
+.db-skip {
+  position: fixed;
+  z-index: 30;
+  top: 8px;
+  left: 8px;
+  padding: 12px;
+  background: white;
+  color: var(--teal);
+  transform: translateY(-160%);
+}
+.db-skip:focus {
+  transform: none;
+}
+.db-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .db-spinner {
+    animation: db-spin 1s linear infinite;
+  }
+}
+@keyframes db-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1200px) {
+  .db-quick > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .db-content-grid {
+    grid-template-columns: minmax(0, 1fr) 245px;
+  }
+  .story-site.db .db-panel {
+    padding: 18px;
+  }
+  .db-documents .db-badge {
+    margin-left: 52px;
+  }
+}
+@media (max-width: 1050px) {
+  .story-site.db {
+    grid-template-columns: 215px minmax(0, 1fr);
+  }
+  .db-heading {
+    align-items: flex-start;
+  }
+  .db-day {
+    display: none;
+  }
+  .db-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .db-content-grid {
+    grid-template-columns: 1fr;
+  }
+  .db-right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .db-header {
+    padding-inline: 24px;
+  }
+  .db-sidebar {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .story-site.db {
+    display: block;
+  }
+  .db-sidebar {
+    display: none;
+  }
+  .db-menu {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    flex: none;
+    color: var(--teal);
+    border-radius: 50%;
+  }
+  .db-header {
+    padding: 12px 5%;
+    gap: 14px;
+    min-height: 72px;
+  }
+  .story-site.db main {
+    padding: 24px 5%;
+  }
+}
+@media (max-width: 500px) {
+  .db-header {
+    gap: 9px;
+  }
+  .db-location {
+    display: none;
+  }
+  .db-avatar {
+    display: none;
+  }
+  .db-heading h1 {
+    font-size: 2.6rem;
+  }
+  .story-site.db:not([lang='en']) .db-heading h1 {
+    font-size: 1.9rem;
+  }
+  .db-stats {
+    gap: 10px;
+  }
+  .story-site.db .db-stat {
+    padding: 16px;
+  }
+  .db-stat span {
+    font-size: 0.85rem;
+  }
+  .db-quick > div {
+    grid-template-columns: 1fr;
+  }
+  .db-quick a {
+    padding: 13px 16px;
+    font-size: 0.98rem;
+  }
+  .db-right {
+    display: flex;
+  }
+  .story-site.db .db-panel {
+    padding: 18px;
+  }
+  .db-documents li {
+    gap: 10px;
+  }
+  .db-document-name {
+    min-width: 150px;
+  }
+  .db-documents .db-badge {
+    margin-left: 0;
+  }
+  .db-documents li > a {
+    margin-left: auto;
+  }
+  .db-dose-name {
+    min-width: 110px;
+  }
+  .db-medications .db-badge {
+    margin-left: 66px;
+  }
+  .db-footer {
+    margin-inline: 5%;
+  }
+}
+
+.story-site.db h2 {
+  font-family: inherit;
+}
+.story-site.db .db-review h2 {
+  font: 500 1.85rem/1.16 var(--book);
+  letter-spacing: -0.025em;
+  margin: 14px 0 18px;
+}
+.story-site.db:not([lang='en']) .db-review h2 {
+  font: inherit;
+  font-weight: 650;
+  font-size: 1.3rem;
+}
+.story-site.db .db-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: 0;
+  height: 100svh;
+  max-height: none;
+  width: min(330px, 90vw);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: white;
+  box-shadow: none;
+  border-radius: 0;
+}
+.story-site.db .db-drawer::backdrop {
+  background: #17332e66;
+}
+.story-site.db .db-drawer .brand {
+  border: 0;
+  padding: 0;
+}
+.story-site.db .db-drawer nav a {
+  border: 0;
+  padding: 12px;
+}
+.story-site.db .db-drawer .db-side-bottom a {
+  border: 0;
+  padding: 0;
+}
+
+@media (max-width: 1050px) {
+  .db-right {
+    order: -1;
+  }
+}
+.story-site.db .db-badge {
+  font-size: 0.84rem;
+}
+.story-site.db .db-documents li,
+.story-site.db .db-medications li {
+  line-height: 1.55;
+}
