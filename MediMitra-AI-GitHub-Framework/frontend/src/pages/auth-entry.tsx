@@ -1,34 +1,56 @@
-import { useLayoutEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, LockKeyhole } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
+import { ArrowLeft, ChevronDown, Globe2 } from 'lucide-react'
+import { Brand } from '@/components/brand'
+import { useLanguage } from '@/i18n/preference'
+import { LanguageSelector } from '@/i18n/LanguageSelector'
+import { accountCopy } from '@/features/auth/copy'
+import type { Journey } from '@/types/account'
+import '@/features/auth/account.css'
 
 export function AuthEntry() {
-  const title = useRef<HTMLHeadingElement>(null)
+  const [flow, update] = useState<Journey>({})
+  const [language] = useLanguage()
+  const t = accountCopy[language]
+  const { pathname } = useLocation()
+  // Returning to an account form ends the previous demo, even via browser history.
+  const inSetup = pathname.startsWith('/onboarding/')
+  const [wasInSetup, setWasInSetup] = useState(inSetup)
+  if (wasInSetup !== inSetup) {
+    setWasInSetup(inSetup)
+    if (!inSetup) update({})
+  }
+  const body = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-    title.current?.focus({ preventScroll: true })
-  }, [])
+    body.current?.querySelector('h1')?.focus({ preventScroll: true })
+  }, [pathname])
   return (
-    <main className="story-site entry">
-      <div>
-        <Link to="/#home" className="text-link">
-          <ArrowLeft size={18} />
-          Back to MediMitra AI
-        </Link>
-        <article>
-          <LockKeyhole size={38} />
-          <h1 tabIndex={-1} ref={title}>
-            Sign in to MediMitra AI
-          </h1>
-          <strong>Demo only · Sign-in unavailable</strong>
-          <p>
-            Account access isn’t connected yet. Explore Ravi’s fictional records without sharing any
-            personal information.
-          </p>
-          <Link className="story-button" to="/#report">
-            Explore the sample report <ArrowRight size={18} />
+    <main className="story-site account" lang={language}>
+      <aside className="ac-art">
+        <img src="/story/ravi-family.webp" alt="" />
+        <Brand href="/" label={t.brand} />
+        <div className="ac-motto">
+          {t.lead}
+          <br />
+          <em>{t.accent}</em>
+        </div>
+      </aside>
+      <div className="ac-body">
+        <div className="ac-nav">
+          <Link to="/">
+            <ArrowLeft size={18} />
+            {t.home}
           </Link>
-        </article>
+          <label>
+            <Globe2 size={18} />
+            <LanguageSelector label={t.language} />
+            <ChevronDown size={16} />
+          </label>
+        </div>
+        <div ref={body} key={pathname} className="ac-page">
+          <Outlet context={{ flow, update, t }} />
+        </div>
       </div>
     </main>
   )

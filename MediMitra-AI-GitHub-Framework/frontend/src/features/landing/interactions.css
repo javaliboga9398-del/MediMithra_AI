@@ -119,31 +119,6 @@
     padding-top: 10px;
   }
 }
-.entry {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  background: var(--mint);
-  padding: 5vw;
-}
-.entry > div {
-  max-width: 540px;
-}
-.entry article {
-  margin: 20px auto;
-  background: var(--card);
-  border-radius: 24px;
-  padding: clamp(20px, 4vw, 52px);
-  box-shadow: var(--shadow);
-}
-.entry h1 {
-  font: 500 clamp(2rem, 5vw, 3.7rem)/1 var(--book);
-  margin: 24px 0;
-}
-.entry article > svg,
-.entry article > strong {
-  color: var(--teal);
-}
 .cursor-blush {
   position: fixed;
   z-index: 8;

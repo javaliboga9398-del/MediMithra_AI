@@ -2,9 +2,12 @@
 
 **Completed** — Cinematic landing page, verified and approved by Javali on 1 January 2027.
 
-**Next milestone** — Authentication & Onboarding. Work has not started.
+**Current milestone** — Module 2 Authentication & Onboarding. Javali approved the mock implementation for a Git checkpoint on `feature/authentication-onboarding` at base `b3c479d`.
 
-Branch: `feature/frontend-foundation`  
+[Multilingual enhancement report](reports/MODULE_02_MULTILINGUAL_ENHANCEMENT_REPORT.md) records the shared eight-language preference and 78 account strings per locale. Verification passed for lint, types, formatting, 30 unit tests, build and 74 full browser runs. A focused 20-run suite also passed with expanded layout checks at all five widths. The report includes 32 screenshots. The main JavaScript bundle triggers Vite’s size warning. Translation and consent review remains pending.
+
+[Module 2 report and screenshots](reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md) cover the English and Telugu journey from `/auth/login` through role selection, consent and welcome. The final destination is a dashboard preview. No real account, session, caregiver access or delivery service exists.
+
 See the [checkpoint ledger](COMMIT_LEDGER.md) and [final execution report](reports/FINAL_LANDING_PAGE_REFINEMENT_REPORT.md).
 Landing page implementation by Codex. The [M01 handover](AGENT_HANDOVER.md) records the earlier agent transition.
 
@@ -75,13 +78,13 @@ Closure rerun executed on 2026-12-28 (Node `v24.19.0`, npm `11.17.0`):
 ## Pending work and blockers
 
 - Backend API contract (`docs/api/API_CONTRACT.md`) remains `DRAFT`; no OpenAPI schema exists yet.
-- The report demo covers eight languages. Qualified copy review, production localization, shared tokens, browser support, deployment and authentication remain open.
+- The report demo covers eight languages. Qualified copy review, production localization, shared tokens, browser support, deployment and production authentication remain open.
 - Missing framework docs flagged in M00 (`CURRENT_PHASE.md`, `DEVELOPMENT_ROADMAP.md`, `PHASE_GATES.md`, SRS/overview).
 - Nested repository layout keeps `.github/workflows/framework-checks.yml` inside `MediMitra-AI-GitHub-Framework/` (not at Git root), and no frontend CI workflow is active yet.
 - Local build and test artifacts are excluded in `frontend/.gitignore`. Shared ignore rules remain unchanged.
-- Shared `docs/project-management/PROJECT_MEMORY.md` and `TASK_TRACKER.md` still reflect pre-M01 scaffold status pending team-coordinated update.
-- Remaining M01 follow-ups include primitive attribution, Input smoke coverage, a direct real-mode ApiError test and an effect guard when asynchronous APIs arrive.
+- The frontend section of the shared task tracker reflects Module 2. Project memory still needs team review.
+- Remaining M01 follow-ups include primitive attribution, a direct real-mode ApiError test and an effect guard when asynchronous APIs arrive.
 
 ## Next milestone
 
-Authentication & Onboarding is next. The approved landing page remains at `/`, the demonstration entry at `/auth` and the M01 foundation at `/foundation`.
+The approved Module 2 work is prepared for the [Git checkpoint](reports/MODULE_02_GIT_CHECKPOINT.md). Module 3 owns the patient dashboard and has not started. The public story remains at `/`, `/auth` redirects to `/auth/login` and the M01 foundation remains at `/foundation`.
