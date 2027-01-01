@@ -1,6 +1,6 @@
 # MediMitra AI Frontend Control
 
-Status: Module 2 Authentication & Onboarding approved for Git checkpoint
+Status: Module 3 Patient Dashboard ready for frontend review
 
 Owner: Javali  
 Scope: `MediMitra-AI-GitHub-Framework/frontend/`
@@ -34,8 +34,12 @@ Use plain language, large controls, visible focus, keyboard operation and respon
 
 The approved public story remains at `/`. Preserve its scenes, eight report languages, local assets and keyboard and reduced-motion paths. The M01 foundation remains at `/foundation`.
 
-The [Module 2 journey](reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md) starts at `/auth/login`. The [multilingual enhancement](reports/MODULE_02_MULTILINGUAL_ENHANCEMENT_REPORT.md) shares the eight report languages and saves only the selected language. Keep demo identities, role and consent in memory only. Frontend route sequencing provides no authorization. The team must agree the FastAPI contract and policies before connecting accounts, recovery, consent or caregiver access. Module 3 owns the dashboard.
+The [Module 2 journey](reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md) starts at `/auth/login`. The [multilingual enhancement](reports/MODULE_02_MULTILINGUAL_ENHANCEMENT_REPORT.md) shares the eight report languages and saves only the selected language. Keep demo identities, role and consent in memory only. Frontend route sequencing provides no authorization. The team must agree the FastAPI contract and policies before connecting accounts, recovery, consent or caregiver access. The [Module 3 dashboard](reports/MODULE_03_PATIENT_DASHBOARD_REPORT.md) is implemented with synthetic data and preview destinations. Its reminder interactions never confirm ingestion. Caregiver selection remains an authorization preview without patient records.
 
 ## Git checkpoint policy
 
 Use focused feature branches. Review the actual diff before committing. Do not force-push or commit secrets. Javali explicitly approved the Module 2 commit and push to `feature/authentication-onboarding`. The [checkpoint record](reports/MODULE_02_GIT_CHECKPOINT.md) lists its scope.
+
+## Module 3 review boundary
+
+The dashboard branch stays at `feature/patient-dashboard` until Javali reviews the completed implementation. No commit or push is authorized for this implementation task. Landing, account and dashboard languages share the existing preference. Backend contracts and future full feature modules remain separate work.

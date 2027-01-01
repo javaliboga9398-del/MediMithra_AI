@@ -78,8 +78,8 @@ test('synthetic login by keyboard, patient journey with no optional permissions 
   await expect(page.locator('.ac-summary')).toContainText('Patient')
   await audit(page)
   await page.getByRole('link', { name: 'Go to Dashboard' }).click()
-  await expect(page.locator('h1')).toHaveText('Dashboard preview')
-  await expect(page.locator('main')).toContainText('Module 3')
+  await expect(page.locator('h1')).toHaveText('Hello, Ravi.')
+  await expect(page.locator('main')).toContainText('Fictional records and simulated activity')
   await audit(page)
   const storage = await page.evaluate(() =>
     JSON.stringify([localStorage, sessionStorage, document.cookie, location.href, history.state]),

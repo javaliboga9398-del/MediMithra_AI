@@ -171,7 +171,7 @@ function Welcome({ role, preview }: { role: Role; preview: boolean }) {
           </Link>
         </>
       ) : (
-        <Link className="ac-primary" to="/onboarding/dashboard-preview">
+        <Link className="ac-primary" to="/dashboard">
           {t.dashboard}
           <ArrowRight size={19} />
         </Link>
