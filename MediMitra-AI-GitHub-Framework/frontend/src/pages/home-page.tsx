@@ -39,11 +39,7 @@ export function HomePage() {
           <Button size="lg" onClick={() => document.getElementById('foundation-status')?.focus()}>
             View foundation status <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
-          >
+          <Button size="lg" variant="outline" onClick={() => window.location.assign('/#report')}>
             Learn about the demo
           </Button>
         </div>

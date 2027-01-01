@@ -15,3 +15,32 @@ Every component must be Vite-compatible, source-editable, keyboard accessible, r
 | Input | [shadcn/ui](https://ui.shadcn.com/docs/components/input) | shadcn/ui community | Review required before external attribution is finalized | Current local implementation | `frontend/src/components/ui/input.tsx` | `clsx`, `tailwind-merge` | Minimal local composition | Native input and visible focus ring | Foundation primitive smoke coverage pending |
 
 These are local, minimal, shadcn-compatible primitives. No 21st.dev component or MCP runtime was installed in M01. Before shipping externally sourced code, confirm the component's current license and record the exact source revision.
+
+## Landing page · 29 December 2026
+
+All story components are original local React, CSS and SVG in `frontend/src/features/landing/`. The M01 Button is reused for the reminder. Its original registry status remains unchanged. No paid template, 21st.dev component, remote registry code or new UI kit was imported. The diagram and beam paths are local SVG. The illustration prompts and screenshot evidence are in the [implementation report](reports/CINEMATIC_LANDING_PAGE_REPORT.md).
+
+| Source and creator | Installed version and declared terms | Use and adaptation |
+| --- | --- | --- |
+| [GSAP by GreenSock](https://gsap.com/) | 3.15.1 · [Standard license](https://gsap.com/standard-license/) | Unmodified runtime and bundled ScrollTrigger in motion.ts. Local timelines, native scrolling, media cleanup via GSAP contexts. |
+| [DM Sans](https://fontsource.org/fonts/dm-sans) and [Newsreader](https://fontsource.org/fonts/newsreader) project authors | Fontsource Variable 6.0.1 and 6.0.2 · OFL-1.1 | Local sans and editorial type, unchanged. |
+| [Noto project](https://fontsource.org/fonts/noto-sans-telugu) | Fontsource 6.0.0 · OFL-1.1 | Telugu regular, unchanged. Inspected in Chrome. |
+| [Lucide contributors](https://lucide.dev) | Existing lucide-react 1.96.0 · ISC per package | Icons paired with text or named controls, unchanged. |
+
+Font and icon notices ship in [NOTICES.txt](../../frontend/public/story/NOTICES.txt). Desktop and mobile Playwright scans cover the composed story, with independent controls for all scroll-driven data. Upstream package terms remain applicable.
+
+## Landing page refinement
+
+The original report, schedule, reminder, document selector and range marker use local React state, CSS, Lucide and the existing Button. No new dependencies, paid templates or imported 21st.dev components. See [Documents.tsx](../../frontend/src/features/landing/Documents.tsx), [Report.tsx](../../frontend/src/features/landing/Report.tsx) and [Medication.tsx](../../frontend/src/features/landing/Medication.tsx).
+
+| Generated visual | Local WebP | Provenance |
+| --- | --- | --- |
+| Ravi with papers | [ravi-home.webp](../../frontend/public/story/ravi-home.webp) | Original fictional identity created with the built-in OpenAI image generator |
+| Ravi with phone | [ravi-phone.webp](../../frontend/public/story/ravi-phone.webp) | Generated with the first image as identity and setting reference |
+| Ravi with daughter | [ravi-family.webp](../../frontend/public/story/ravi-family.webp) | Same generated reference and setting |
+
+The three assets are synthetic editorial images. No third-party photograph, identifiable patient input, separate stock license or Creative Commons claim. Use is subject to the applicable OpenAI account terms. The original watercolors are preserved for historical evidence. The [refinement report](reports/COMPLETE_LANDING_PAGE_REFINEMENT_REPORT.md) records exact prompts and checks.
+
+## Introduction and comparison revision
+
+The [after portrait](../../frontend/public/story/ravi-black-phone.webp) is a local edit of [Ravi with papers](../../frontend/public/story/ravi-home.webp) made using OpenAI image generation. It preserves the original orientation and shows only the black case. The reminder scene continues to use its original phone portrait. The [introduction](../../frontend/public/videos/medimitra-introduction.mp4) uses these two aligned stills, the existing brand mark and fonts, and original motion graphics with synthetic data. No external footage, audio or new runtime packages. The shared native HTML language picker uses eight [typed demo resources](../../frontend/src/features/landing/locales). The final dialog adds CSS lighting behind the local video. See the [revision report](reports/LANDING_VIDEO_LANGUAGE_COMPARISON_REFINEMENT.md) and [approved landing page checkpoint](reports/FINAL_LANDING_PAGE_REFINEMENT_REPORT.md).
