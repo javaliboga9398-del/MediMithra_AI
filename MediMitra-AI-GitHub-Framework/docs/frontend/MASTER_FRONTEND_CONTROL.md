@@ -1,6 +1,7 @@
 # MediMitra AI Frontend Control
 
-Status: M01 foundation in progress  
+Status: Module 2 Authentication & Onboarding approved for Git checkpoint
+
 Owner: Javali  
 Scope: `MediMitra-AI-GitHub-Framework/frontend/`
 
@@ -29,10 +30,12 @@ Use editable source from shadcn/ui or reviewed 21st.dev components. Record sourc
 
 Use plain language, large controls, visible focus, keyboard operation and responsive layouts. Honor `prefers-reduced-motion` and provide static mobile fallbacks. Never make diagnosis, prescription, emergency handoff or clinical-validation claims. Keep health content synthetic and minimize logs and browser storage.
 
-## Future landing page requirements
+## Current frontend scope
 
-Future milestones may build a premium, cinematic, scroll-driven landing page with this narrative: human-centered hero, information complexity, report transformation, medication schedule, regional language, multi-agent coordination, web/voice/WhatsApp connectivity and final call to action. The report transformation is synthetic. Native scrolling, keyboard navigation, reduced motion and mobile fallbacks are required. M01 does not implement these scenes.
+The approved public story remains at `/`. Preserve its scenes, eight report languages, local assets and keyboard and reduced-motion paths. The M01 foundation remains at `/foundation`.
+
+The [Module 2 journey](reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md) starts at `/auth/login`. The [multilingual enhancement](reports/MODULE_02_MULTILINGUAL_ENHANCEMENT_REPORT.md) shares the eight report languages and saves only the selected language. Keep demo identities, role and consent in memory only. Frontend route sequencing provides no authorization. The team must agree the FastAPI contract and policies before connecting accounts, recovery, consent or caregiver access. Module 3 owns the dashboard.
 
 ## Git checkpoint policy
 
-Use focused feature branches. Review the actual diff before committing. Do not force-push or commit secrets. This M01 branch is not committed or pushed by this task.
+Use focused feature branches. Review the actual diff before committing. Do not force-push or commit secrets. Javali explicitly approved the Module 2 commit and push to `feature/authentication-onboarding`. The [checkpoint record](reports/MODULE_02_GIT_CHECKPOINT.md) lists its scope.

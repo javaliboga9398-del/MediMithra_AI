@@ -4,15 +4,15 @@ Statuses: NOT_STARTED / IN_PROGRESS / IMPLEMENTED / VERIFIED / BLOCKED.
 Only mark VERIFIED when evidence is recorded.
 
 ## Javali — Frontend
-- [ ] Inspect repository and confirm frontend stack
-- [ ] Set up React application
-- [ ] Build landing and authentication screens
+- [x] Inspect repository and confirm frontend stack
+- [x] Set up React application
+- [x] Build landing and authentication screens — [Module 2 mock flow approved for Git checkpoint](../frontend/reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md)
 - [ ] Build patient dashboard
 - [ ] Build AI chat interface
 - [ ] Build patient profile and history views
 - [ ] Build appointment and medication views
 - [ ] Integrate approved backend APIs
-- [ ] Add accessibility and responsive tests
+- [x] Add accessibility and responsive tests for the landing page and Module 2
 
 ## Naresh — Backend and Database
 - [ ] Confirm backend stack and database setup

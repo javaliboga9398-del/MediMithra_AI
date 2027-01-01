@@ -5,10 +5,10 @@ test('both hero links lead to the demo sign-in entry', async ({ page }) => {
   for (const label of ['Explore MediMitra', 'Try Demo']) {
     await page.goto('/')
     await page.getByRole('link', { name: label, exact: true }).first().click()
-    await expect(page).toHaveURL(/\/auth$/)
+    await expect(page).toHaveURL(/\/auth\/login$/)
     await expect(page.locator('h1')).toBeFocused()
-    await expect(page.locator('main')).toContainText('Sign-in unavailable')
-    await expect(page.locator('input')).toHaveCount(0)
+    await expect(page.locator('main')).toContainText('Demo mode')
+    await expect(page.locator('input')).toHaveCount(2)
     await page.getByRole('link', { name: 'Explore the sample report' }).click()
     await expect(page).toHaveURL(/\/#report$/)
     await expect(page.locator('.paper')).toBeInViewport()
@@ -169,7 +169,7 @@ test('footer links, intro accessibility and pointer preferences', async ({ page 
   await footer.getByText('Back to top').click()
   await expect(page.locator('.opening')).toBeInViewport()
   await footer.getByText('Try Demo').click()
-  await expect(page).toHaveURL(/\/auth$/)
+  await expect(page).toHaveURL(/\/auth\/login$/)
 })
 
 test('plays local footage by keyboard, seeks and pauses on dismissal', async ({ page }) => {

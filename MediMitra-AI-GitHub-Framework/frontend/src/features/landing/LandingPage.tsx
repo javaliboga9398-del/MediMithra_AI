@@ -1,3 +1,4 @@
+import { Brand } from '@/components/brand'
 import { Documents } from './Documents'
 import { useRef, useState, useLayoutEffect } from 'react'
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X, ArrowUp, BookOpen } from 'lucide-react'
@@ -32,23 +33,6 @@ const demos = [
   ['reminder', 'Try a reminder'],
   ['channels', 'Explore channels'],
 ]
-function Brand() {
-  return (
-    <a className="brand" href="#home" aria-label="MediMitra AI home">
-      <svg viewBox="0 0 46 46" width="42" height="42" aria-hidden="true" fill="currentColor">
-        <path d="M22 42C18 35 1 32 2 13C13 14 25 24 22 42Z" />
-        <path d="M24 42C28 35 45 32 44 13C33 14 21 24 24 42Z" fill="var(--green)" />
-        <path
-          d="M23 27C21 20 7 14 16 6C19 4 22 5 23 8C26 2 34 5 34 11C34 17 26 20 23 27Z"
-          fill="var(--teal)"
-        />
-      </svg>
-      <span>
-        MediMitra <b>AI</b>
-      </span>
-    </a>
-  )
-}
 export function LandingPage() {
   const root = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -60,7 +44,7 @@ export function LandingPage() {
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
   return (
-    <div ref={root} className="story-site" id="home">
+    <div ref={root} className="story-site" id="home" lang="en">
       <div className="cursor-blush" aria-hidden="true" />
       <a className="skip" href="#story">
         Skip to Ravi’s story
@@ -89,7 +73,7 @@ export function LandingPage() {
               </a>
             ))}
           </nav>
-          <Link to="/auth" className="story-button">
+          <Link to="/auth/login" className="story-button">
             Try Demo <ArrowUpRight size={18} />
           </Link>
           <button
@@ -152,7 +136,7 @@ export function LandingPage() {
                 language.
               </p>
               <div className="actions">
-                <Link to="/auth" className="story-button">
+                <Link to="/auth/login" className="story-button">
                   Explore MediMitra <ArrowRight size={19} />
                 </Link>
                 <Introduction />
@@ -224,7 +208,7 @@ export function LandingPage() {
             reminder fits into his day.
           </p>
           <nav aria-label="Demos">
-            <Link className="story-button" to="/auth">
+            <Link className="story-button" to="/auth/login">
               Try Demo <ArrowUpRight size={18} />
             </Link>
             {demos.map(([id, title]) => (

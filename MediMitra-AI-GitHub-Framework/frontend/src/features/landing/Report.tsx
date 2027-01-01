@@ -4,6 +4,8 @@ import { labs } from './data'
 import { useFrames } from './motion'
 
 import { languages, type Language } from './languages'
+import { useLanguage, setLanguage } from '@/i18n/preference'
+import { LanguageSelector } from '@/i18n/LanguageSelector'
 import { PrescriptionFold } from './PrescriptionFold'
 
 type Lab = (typeof labs)[number]
@@ -28,20 +30,12 @@ function LanguageSelect({ language, choose }: LanguageProps) {
     <div className="language-control">
       <label>
         <span>{language.copy.language}</span>
-        <select
+        <LanguageSelector
+          label={language.copy.language}
           value={language.code}
-          onChange={(event) => {
-            const choice = languages.find((option) => option.code === event.target.value)
-            if (choice) choose(choice)
-          }}
-        >
-          {languages.map(({ code, nativeName, englishName }) => (
-            <option value={code} key={code}>
-              {nativeName}
-              {code === 'en' ? '' : ' — ' + englishName}
-            </option>
-          ))}
-        </select>
+          onChange={(code) => choose(languages.find((l) => l.code === code)!)}
+          showEnglish
+        />
       </label>
       <small role="status">{language.copy.review}</small>
     </div>
@@ -77,7 +71,9 @@ export function Details({ lab, language, choose }: LanguageProps & { lab: Lab })
 
 export function Report() {
   const [selected, pick] = useState(0)
-  const [language, choose] = useState<Language>(languages[0])
+  const [code] = useLanguage()
+  const language = languages.find((l) => l.code === code)!
+  const choose = (value: Language) => setLanguage(value.code)
   const detail = useRef<HTMLDialogElement>(null)
   const lab = labs[selected]
   const { copy } = language

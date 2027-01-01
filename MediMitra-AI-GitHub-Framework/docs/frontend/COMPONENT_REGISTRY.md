@@ -12,7 +12,7 @@ Every component must be Vite-compatible, source-editable, keyboard accessible, r
 |---|---|---|---|---|---|---|---|---|---|
 | Button | [shadcn/ui](https://ui.shadcn.com/docs/components/button) | shadcn/ui community | Review required before external attribution is finalized | Current local implementation | `frontend/src/components/ui/button.tsx` | `class-variance-authority`, `clsx`, `tailwind-merge` | Tailwind v4 classes and teal focus treatment | Native button, focus ring, disabled state | Rendered in Vitest and browser smoke target |
 | Card | [shadcn/ui](https://ui.shadcn.com/docs/components/card) | shadcn/ui community | Review required before external attribution is finalized | Current local implementation | `frontend/src/components/ui/card.tsx` | `clsx`, `tailwind-merge` | Minimal local composition | Semantic headings supplied by caller | Rendered in foundation screen |
-| Input | [shadcn/ui](https://ui.shadcn.com/docs/components/input) | shadcn/ui community | Review required before external attribution is finalized | Current local implementation | `frontend/src/components/ui/input.tsx` | `clsx`, `tailwind-merge` | Minimal local composition | Native input and visible focus ring | Foundation primitive smoke coverage pending |
+| Input | [shadcn/ui](https://ui.shadcn.com/docs/components/input) | shadcn/ui community | Review required before external attribution is finalized | Current local implementation | `frontend/src/components/ui/input.tsx` | `clsx`, `tailwind-merge` | Minimal local composition | Native input and visible focus ring | Used in Module 2 browser validation and keyboard tests |
 
 These are local, minimal, shadcn-compatible primitives. No 21st.dev component or MCP runtime was installed in M01. Before shipping externally sourced code, confirm the component's current license and record the exact source revision.
 
@@ -44,3 +44,20 @@ The three assets are synthetic editorial images. No third-party photograph, iden
 ## Introduction and comparison revision
 
 The [after portrait](../../frontend/public/story/ravi-black-phone.webp) is a local edit of [Ravi with papers](../../frontend/public/story/ravi-home.webp) made using OpenAI image generation. It preserves the original orientation and shows only the black case. The reminder scene continues to use its original phone portrait. The [introduction](../../frontend/public/videos/medimitra-introduction.mp4) uses these two aligned stills, the existing brand mark and fonts, and original motion graphics with synthetic data. No external footage, audio or new runtime packages. The shared native HTML language picker uses eight [typed demo resources](../../frontend/src/features/landing/locales). The final dialog adds CSS lighting behind the local video. See the [revision report](reports/LANDING_VIDEO_LANGUAGE_COMPARISON_REFINEMENT.md) and [approved landing page checkpoint](reports/FINAL_LANDING_PAGE_REFINEMENT_REPORT.md).
+
+## Module 2 account components
+
+Codex implemented these local components for Javali using the existing project dependencies. This revision builds on `b3c479d` without importing external component source or adding media. Existing license and attribution notes still apply.
+
+| Component | Source under frontend/src | Reuse and behavior |
+|---|---|---|
+| Brand | `components/brand.tsx` | Extracted the landing page mark and wordmark with a configurable home link and accessible label. |
+| AuthEntry | `pages/auth-entry.tsx` | React Router outlet, eight-language selector, heading focus, short transition and existing family portrait. |
+| AccountForm and AccountField | `features/auth/AccountForms.tsx` | Input, Button, Lucide, labelled visibility toggles, linked errors and busy states for three forms. |
+| Onboarding, Progress, RoleSelection, Consent and Welcome | `features/auth/Onboarding.tsx` | Native role and permission controls, step indication, review and exit links, future dashboard entry. |
+
+See the [Module 2 report](reports/MODULE_02_AUTHENTICATION_ONBOARDING_REPORT.md) for accessibility and test evidence.
+
+## Module 2 multilingual enhancement
+
+The local `src/i18n/LanguageSelector.tsx` uses the existing native select and language catalog for the account layout and report viewer. The preference store persists only the language code. Account resources live in `src/features/auth/locales/`. No external i18n code, dependency or font was added. The existing Noto Sans Telugu and system Indic fallbacks remain in use. See [coverage, browser and translation review evidence](reports/MODULE_02_MULTILINGUAL_ENHANCEMENT_REPORT.md).
